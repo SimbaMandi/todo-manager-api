@@ -65,3 +65,32 @@ app.post("/tasks", (req, res) => {
     task: newTask,
   });
 });
+
+app.put("/tasks/:id", (req, res) => {
+  const id = Number(req.params.id);
+
+  const taskIndex = tasks.findIndex(task => task.id === id);
+
+  if (taskIndex === -1) {
+    return sendError(res, 404, "Task not found");
+  }
+
+  const { title, status } = req.body ?? {};
+
+  if (!isValidTitle(title) || !isValidStatus(status)) {
+    return sendError(res, 400, "PUT needs a title and a valid status");
+  }
+
+  const updatedTask = {
+    id: id,
+    title: title.trim(),
+    status: status,
+  };
+
+  tasks[taskIndex] = updatedTask;
+
+  res.status(200).json({
+    message: "Task updated successfully",
+    task: updatedTask,
+  });
+});
