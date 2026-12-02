@@ -40,3 +40,28 @@ app.get("/tasks/:id", (req, res) => {
 
   res.json(task);
 });
+
+app.post("/tasks", (req, res) => {
+  const { title, status = "pending" } = req.body ?? {};
+
+  if (!isValidTitle(title)) {
+    return sendError(res, 400, "Title is required");
+  }
+
+  if (!isValidStatus(status)) {
+    return sendError(res, 400, "Status must be pending, in-progress or completed");
+  }
+
+  const newTask = {
+    id: tasks.length > 0 ? Math.max(...tasks.map(task => task.id)) + 1 : 1,
+    title: title.trim(),
+    status: status,
+  };
+
+  tasks.push(newTask);
+
+  res.status(201).json({
+    message: "Task created successfully",
+    task: newTask,
+  });
+});
