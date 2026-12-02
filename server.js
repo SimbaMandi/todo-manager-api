@@ -148,3 +148,18 @@ app.delete("/tasks/:id", (req, res) => {
     task: deletedTask[0],
   });
 });
+
+app.use((req, res) => {
+  sendError(res, 404, "Route not found");
+});
+
+app.use((err, req, res, next) => {
+  if (err.type === "entity.parse.failed") {
+    return sendError(res, 400, "Invalid JSON in request body");
+  }
+  sendError(res, 500, "Server error");
+});
+
+app.listen(3000, () => {
+  console.log("Server running on http://localhost:3000");
+});
