@@ -94,3 +94,41 @@ app.put("/tasks/:id", (req, res) => {
     task: updatedTask,
   });
 });
+
+app.patch("/tasks/:id", (req, res) => {
+  const id = Number(req.params.id);
+
+  const task = tasks.find(task => task.id === id);
+
+  if (!task) {
+    return sendError(res, 404, "Task not found");
+  }
+
+  const { title, status } = req.body ?? {};
+
+  if (title === undefined && status === undefined) {
+    return sendError(res, 400, "Send a title, a status, or both");
+  }
+
+  if (title !== undefined && !isValidTitle(title)) {
+    return sendError(res, 400, "Title cannot be empty");
+  }
+
+  if (status !== undefined && !isValidStatus(status)) {
+    return sendError(res, 400, "Status must be pending, in-progress or completed");
+  }
+
+  if (title !== undefined) {
+    task.title = title.trim();
+  }
+
+  if (status !== undefined) {
+    task.status = status;
+  }
+
+  res.json({
+    message: "Task updated successfully",
+    task: task,
+  });
+});
+
