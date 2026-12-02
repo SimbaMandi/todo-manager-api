@@ -132,3 +132,19 @@ app.patch("/tasks/:id", (req, res) => {
   });
 });
 
+app.delete("/tasks/:id", (req, res) => {
+  const id = Number(req.params.id);
+
+  const taskIndex = tasks.findIndex(task => task.id === id);
+
+  if (taskIndex === -1) {
+    return sendError(res, 404, "Task not found");
+  }
+
+  const deletedTask = tasks.splice(taskIndex, 1);
+
+  res.json({
+    message: "Task deleted successfully",
+    task: deletedTask[0],
+  });
+});
