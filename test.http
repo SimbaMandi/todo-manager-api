@@ -2,112 +2,25 @@ POST http://localhost:3000/tasks
 Content-Type: application/json
 
 {
-  "title": "Status test: pending",
+  "title": "Buy groceries",
   "status": "pending"
 }
 
 ###
-POST http://localhost:3000/tasks
-Content-Type: application/json
-
-{
-  "title": "Status test: in-progress",
-  "status": "in-progress"
-}
-
-###
-POST http://localhost:3000/tasks
-Content-Type: application/json
-
-{
-  "title": "Status test: completed",
-  "status": "completed"
-}
-
-###
-POST http://localhost:3000/tasks
-Content-Type: application/json
-
-{
-  "title": "Status test: no status sent"
-}
-
-### 
-POST http://localhost:3000/tasks
-Content-Type: application/json
-
-{
-  "title": "Bad status",
-  "status": "done"
-}
-
-###
-POST http://localhost:3000/tasks
-Content-Type: application/json
-
-{
-  "title": "Capital letter status",
-  "status": "Pending"
-}
-
-###
-POST http://localhost:3000/tasks
-Content-Type: application/json
-
-{
-  "title": "Empty status",
-  "status": ""
-}
-
-### 
-PATCH http://localhost:3000/tasks/1
-Content-Type: application/json
-
-{
-  "status": "in-progress"
-}
-
-###
-PATCH http://localhost:3000/tasks/1
-Content-Type: application/json
-
-{
-  "status": "completed"
-}
-
-### 
-PATCH http://localhost:3000/tasks/1
-Content-Type: application/json
-
-{
-  "status": "pending"
-}
-
-###
-PATCH http://localhost:3000/tasks/1
-Content-Type: application/json
-
-{
-  "status": "done"
-}
-
-### 
-PUT http://localhost:3000/tasks/2
-Content-Type: application/json
-
-{
-  "title": "Learn Express.js",
-  "status": "completed"
-}
-
-### 
-PUT http://localhost:3000/tasks/2
-Content-Type: application/json
-
-{
-  "title": "Learn Express.js",
-  "status": "finished"
-}
-
-### 
 GET http://localhost:3000/tasks
+
+###
+GET http://localhost:3000/tasks/1
+
+###
+PUT http://localhost:3000/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Buy groceries and cook dinner",
+  "status": "completed"
+}
+
+###
+DELETE http://localhost:3000/tasks/1
+
