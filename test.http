@@ -10,10 +10,10 @@ Content-Type: application/json
 GET http://localhost:3000/tasks
 
 ###
-GET http://localhost:3000/tasks/6b11a1f781b0f1c862da5f4a
+GET http://localhost:3000/tasks/
 
 ###
-PUT http://localhost:3000/tasks/1
+PUT http://localhost:3000/tasks/6b11a1b281b0f1c862da5f49
 Content-Type: application/json
 
 {
@@ -22,5 +22,5 @@ Content-Type: application/json
 }
 
 ###
-DELETE http://localhost:3000/tasks/1
+DELETE http://localhost:3000/tasks/6b11a7f66d9ce123a8933b3f
 

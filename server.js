@@ -23,7 +23,7 @@ import {
   deleteTask
 } from "./controllers/taskControllers.js";
 
-app.use("/tasks/:id", updateTask);
+app.put("/tasks/:id", updateTask);
 app.delete("/tasks/:id", deleteTask);
 
 app.get("/tasks", getTasks);
