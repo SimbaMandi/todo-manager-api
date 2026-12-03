@@ -1,4 +1,5 @@
 import express from "express";
+import connectDB from "./config/db.js";
 import { createTask } from "./controllers/taskControllers.js";
 
 const app = express();
@@ -17,7 +18,7 @@ app.post("/tasks", createTask);
 
 import {
   getTasks,
-  getTasksById,
+  getTaskById,
   updateTask,
   deleteTask
 } from "./controllers/taskControllers.js";
