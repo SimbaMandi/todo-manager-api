@@ -155,4 +155,18 @@ export const deleteTask = async (req, res) => {
     } catch (error) {
         handleError(res, error);
     }
-}; 
+};
+
+
+app.use((err, req, res, next) => {
+    if (err.type === "entity.parse.failed") {
+        return sendError(res, 400, "Invalid JSON in request body");
+    }
+    sendError(res, 500, "Server error");
+});
+
+await connectDB();
+
+app.listen(3000, () => {
+    console.log("Server running on http://localhost:3000");
+});
