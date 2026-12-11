@@ -11,7 +11,7 @@ export const register = async (req, res) => {
     });
 
     if (existingUser) {
-      return res.status(400).json({ error: "User already exists" });
+      return res.status(409).json({ error: "User already exists" });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
@@ -30,6 +30,9 @@ export const register = async (req, res) => {
       },
     });
   } catch (error) {
+    if (error.code === "P2002") {
+      return res.status(409).json({ error: "User already exists" });
+    }
     res.status(500).json({ error: error.message });
   }
 };
@@ -43,13 +46,13 @@ export const login = async (req, res) => {
     });
 
     if (!user) {
-      return res.status(400).json({ error: "Invalid credentials" });
+      return res.status(401).json({ error: "Invalid credentials" });
     }
 
     const isPasswordValid = await bcrypt.compare(password, user.password);
 
     if (!isPasswordValid) {
-      return res.status(400).json({ error: "Invalid credentials" });
+      return res.status(401).json({ error: "Invalid credentials" });
     }
 
     const token = generateToken(user, res);
