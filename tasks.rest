@@ -1,4 +1,4 @@
-@token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwiZW1haWwiOiJtaWtlQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk3MDA3NzgwLCJleHAiOjE3OTcwMTEzODB9.U_VhnczmAABJkODk8-knJ2EBrn0mfZI7hPNN7mXrl1A"
+@token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwiZW1haWwiOiJtaWtlQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk3MDA5MDg2LCJleHAiOjE3OTcwMTI2ODZ9.zOmGSfDqnOmLdds-e-_HoApY_Jm3TnLLHcSjn8q9Ip0"
 
 ### 1. No token (expect 401)
 GET http://localhost:3000/tasks
@@ -9,9 +9,9 @@ Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
-  "title": "Have mum go buy groceries",
-  "description": "We are out of milk and eggs",
-  "priority": "MEDIUM"
+  "title": "Go to church",
+  "description": "Christmas service at 10am",
+  "priority": "LOW"
 }
 
 ### 3. Get all my tasks (expect 200)
@@ -23,12 +23,12 @@ GET http://localhost:3000/tasks/3
 Authorization: Bearer {{token}}
 
 ### 5. Update a task (expect 200)
-PUT http://localhost:3000/tasks/5
+PUT http://localhost:3000/tasks/2
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
-{
-  "completed": true
+{ 
+  "priority": "LOW"
 }
 
 ### 6. Task that does not exist (expect 404)
