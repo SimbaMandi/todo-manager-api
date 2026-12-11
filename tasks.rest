@@ -42,3 +42,42 @@ Authorization: Bearer {{token}}
 ### 8. Delete the same task again (expect 404)
 DELETE http://localhost:3000/tasks/1
 Authorization: Bearer {{token}}
+
+### 9. Create without a title (expect 400)
+POST http://localhost:3000/tasks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "description": "No title here"
+}
+
+### 10. Invalid priority (expect 400)
+POST http://localhost:3000/tasks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Bad priority",
+  "priority": "URGENT"
+}
+
+### 11. Wrong type for completed (expect 400)
+POST http://localhost:3000/tasks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Bad type",
+  "completed": "yes"
+}
+
+### 12. Sneaky createdBy is ignored (expect 201)
+POST http://localhost:3000/tasks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Owner check",
+  "createdBy": 99
+}

@@ -48,3 +48,30 @@ Content-Type: application/json
 
 ### 5. Logout (expect 200)
 POST http://localhost:3000/auth/logout
+
+### 6. Register without a password (expect 400)
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "name": "No Password",
+  "email": "nopass@example.com"
+}
+
+### 7. Register with a bad email (expect 400)
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "name": "Bad Email",
+  "email": "not-an-email",
+  "password": "Password123"
+}
+
+### 8. Login without a password (expect 400)
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "simba@example.com"
+}
