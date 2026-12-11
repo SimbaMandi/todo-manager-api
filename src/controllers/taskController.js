@@ -1,12 +1,14 @@
-import { prisma } from "../config/db.js";
+import {
+  createUserTask,
+  findUserTasks,
+  findUserTaskById,
+  updateUserTask,
+  deleteUserTask,
+} from "../services/taskService.js";
 
 export const createTask = async (req, res) => {
-  const { title, description, completed, priority } = req.body;
-
   try {
-    const task = await prisma.task.create({
-      data: { title, description, completed, priority, createdBy: req.user.id },
-    });
+    const task = await createUserTask(req.user.id, req.body);
     res.status(201).json(task);
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -15,10 +17,7 @@ export const createTask = async (req, res) => {
 
 export const getAllTasks = async (req, res) => {
   try {
-    const tasks = await prisma.task.findMany({
-      where: { createdBy: req.user.id },
-      orderBy: { createdAt: "desc" },
-    });
+    const tasks = await findUserTasks(req.user.id);
     res.json(tasks);
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -33,9 +32,7 @@ export const getTaskById = async (req, res) => {
   }
 
   try {
-    const task = await prisma.task.findFirst({
-      where: { id: taskId, createdBy: req.user.id },
-    });
+    const task = await findUserTaskById(req.user.id, taskId);
 
     if (!task) {
       return res.status(404).json({ error: "Task not found" });
@@ -49,17 +46,13 @@ export const getTaskById = async (req, res) => {
 
 export const updateTask = async (req, res) => {
   const taskId = parseInt(req.params.id);
-  const { title, description, completed, priority } = req.body;
 
   if (isNaN(taskId)) {
     return res.status(400).json({ error: "id must be a number" });
   }
 
   try {
-    const task = await prisma.task.update({
-      where: { id: taskId, createdBy: req.user.id },
-      data: { title, description, completed, priority },
-    });
+    const task = await updateUserTask(req.user.id, taskId, req.body);
     res.status(200).json(task);
   } catch (error) {
     if (error.code === "P2025") {
@@ -77,9 +70,7 @@ export const deleteTask = async (req, res) => {
   }
 
   try {
-    await prisma.task.delete({
-      where: { id: taskId, createdBy: req.user.id },
-    });
+    await deleteUserTask(req.user.id, taskId);
     res.status(204).send();
   } catch (error) {
     if (error.code === "P2025") {

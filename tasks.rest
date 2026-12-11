@@ -1,4 +1,4 @@
-@token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJqb2huQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk2OTkwODgwLCJleHAiOjE3OTY5OTQ0ODB9.iDSL-1_hL2qo6EnYlNRi3q_9IwW0R4AXJs8lpfeVZJ8"
+@token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJqb2huQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk3MDAzNjM0LCJleHAiOjE3OTcwMDcyMzR9.dnyCRPfs6TrqMmGTwnIu36f0ccwjKrCom4cSF7k4_nk"
 
 ### 1. No token (expect 401)
 GET http://localhost:3000/tasks
@@ -19,11 +19,11 @@ GET http://localhost:3000/tasks
 Authorization: Bearer {{token}}
 
 ### 4. Get one task (expect 200)
-GET http://localhost:3000/tasks/1
+GET http://localhost:3000/tasks/3
 Authorization: Bearer {{token}}
 
 ### 5. Update a task (expect 200)
-PUT http://localhost:3000/tasks/1
+PUT http://localhost:3000/tasks/3
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
@@ -36,11 +36,11 @@ GET http://localhost:3000/tasks/999
 Authorization: Bearer {{token}}
 
 ### 7. Delete a task (expect 204)
-DELETE http://localhost:3000/tasks/1
+DELETE http://localhost:3000/tasks/3
 Authorization: Bearer {{token}}
 
 ### 8. Delete the same task again (expect 404)
-DELETE http://localhost:3000/tasks/1
+DELETE http://localhost:3000/tasks/3
 Authorization: Bearer {{token}}
 
 ### 9. Create without a title (expect 400)
