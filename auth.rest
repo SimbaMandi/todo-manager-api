@@ -3,8 +3,8 @@ POST http://localhost:3000/auth/register
 Content-Type: application/json
 
 {
-  "name": "John Doe",
-  "email": "john@example.com",
+  "name": "Elie Doe",
+  "email": "Elie@example.com",
   "password": "Password123"
 }
 
@@ -23,7 +23,7 @@ POST http://localhost:3000/auth/register
 Content-Type: application/json
 
 {
-  "name": "Jason Doe",
+  "name": "Marie Doe",
   "email": "jane@example.com",
   "password": "Password123"
 }
@@ -33,7 +33,7 @@ POST http://localhost:3000/auth/login
 Content-Type: application/json
 
 {
-  "email": "john@example.com",
+  "email": "Elie@example.com",
   "password": "Password123"
 }
 
@@ -42,8 +42,8 @@ POST http://localhost:3000/auth/login
 Content-Type: application/json
 
 {
-  "email": "john@example.com",
-  "password": "wrong"
+  "email": "Elie@example.com",
+  "password": "wrongpassword"
 }
 
 ### 5. Logout (expect 200)
@@ -73,5 +73,5 @@ POST http://localhost:3000/auth/login
 Content-Type: application/json
 
 {
-  "email": "simba@example.com"
+  "email": "Elie@example.com"
 }

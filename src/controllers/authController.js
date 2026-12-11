@@ -1,24 +1,21 @@
-import { prisma } from "../config/db.js";
-import bcrypt from "bcryptjs";
 import { generateToken } from "../utils/generateToken.js";
+import {
+  findUserByEmail,
+  createUser,
+  verifyPassword,
+} from "../services/authService.js";
 
 export const register = async (req, res) => {
   const { name, email, password } = req.body;
 
   try {
-    const existingUser = await prisma.user.findUnique({
-      where: { email },
-    });
+    const existingUser = await findUserByEmail(email);
 
     if (existingUser) {
       return res.status(409).json({ error: "User already exists" });
     }
 
-    const hashedPassword = await bcrypt.hash(password, 10);
-
-    const newUser = await prisma.user.create({
-      data: { name, email, password: hashedPassword },
-    });
+    const newUser = await createUser({ name, email, password });
 
     const token = generateToken(newUser, res);
 
@@ -41,15 +38,13 @@ export const login = async (req, res) => {
   const { email, password } = req.body;
 
   try {
-    const user = await prisma.user.findUnique({
-      where: { email },
-    });
+    const user = await findUserByEmail(email);
 
     if (!user) {
       return res.status(401).json({ error: "Invalid credentials" });
     }
 
-    const isPasswordValid = await bcrypt.compare(password, user.password);
+    const isPasswordValid = await verifyPassword(password, user.password);
 
     if (!isPasswordValid) {
       return res.status(401).json({ error: "Invalid credentials" });
@@ -80,4 +75,5 @@ export const logout = (req, res) => {
     status: "success",
     message: "Logged out successfully",
   });
-};
+};  
+
