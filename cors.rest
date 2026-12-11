@@ -1,0 +1,3 @@
+### 1. Allowed origin (expect the CORS headers below)
+GET http://localhost:3000/
+Origin: http://localhost:5173
