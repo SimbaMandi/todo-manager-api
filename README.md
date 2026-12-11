@@ -91,7 +91,7 @@ Use the VS Code REST Client extension with `auth.rest` and `tasks.rest`.
 
 | Problem | Cause | Fix |
 |---|---|---|
-| `P1013: The provided database string is invalid` | `DATABASE_URL` does not start with `postgresql://` | Check `.env`. It must look like `postgresql://USER:PASSWORD@localhost:5432/todo_manager_db?schema=public` |
+| `DATABASE_URL` does not start with `postgresql://` | Check `.env`. It must look like `postgresql://USER:PASSWORD@localhost:5432/todo_manager_db?schema=public` |
 | `Drift detected: Your database schema is not in sync with your migration history` | The database already contains tables from another project | Use a new, empty database named `todo_manager_db`. In development only, `npx prisma migrate reset` clears it (this deletes all data) |
 | `@prisma/client did not initialize yet` or `Named export 'PrismaClient' not found` | The Prisma client has not been generated | Run `npx prisma generate`, then restart the server |
 | `401 No token provided` on `/tasks` routes | Task routes require authentication | Log in, then send the header `Authorization: Bearer <token>` |
