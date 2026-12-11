@@ -1,4 +1,4 @@
-@token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJqb2huQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk3MDAzNjM0LCJleHAiOjE3OTcwMDcyMzR9.dnyCRPfs6TrqMmGTwnIu36f0ccwjKrCom4cSF7k4_nk"
+@token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwiZW1haWwiOiJtaWtlQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk3MDA3NzgwLCJleHAiOjE3OTcwMTEzODB9.U_VhnczmAABJkODk8-knJ2EBrn0mfZI7hPNN7mXrl1A"
 
 ### 1. No token (expect 401)
 GET http://localhost:3000/tasks
@@ -9,9 +9,9 @@ Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
-  "title": "Finish the final challenge",
-  "description": "Add Zod validation",
-  "priority": "HIGH"
+  "title": "Have mum go buy groceries",
+  "description": "We are out of milk and eggs",
+  "priority": "MEDIUM"
 }
 
 ### 3. Get all my tasks (expect 200)
@@ -23,7 +23,7 @@ GET http://localhost:3000/tasks/3
 Authorization: Bearer {{token}}
 
 ### 5. Update a task (expect 200)
-PUT http://localhost:3000/tasks/3
+PUT http://localhost:3000/tasks/5
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
