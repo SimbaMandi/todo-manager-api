@@ -1,6 +1,6 @@
 # Todo Manager API
 
-A REST API for managing tasks, built with Express, PostgreSQL and Prisma. Users register and log in with JWT authentication, and each user can only see and manage their own tasks.
+This is a REST API for managing tasks, built with Express, PostgreSQL and Prisma. Users register and login with JWT authentication, and each user can only see and manage their own tasks.
 
 ## Tech stack
 
@@ -27,13 +27,13 @@ index.js         app entry point
 
 ## Getting started
 
-These steps are for running the finished project on a computer that doesn't have it yet. If you already have the project folder, skip step 1.
+These are the steps I used for running the project todo-manger-api as it appears on Github and to make the changes that final project the requires.
 
-1. Clone the repository and open the folder:
+1. Pull the latest repository and open the folder:
 
    ```bash
-   git clone https://github.com/SimbaMandi/todo-manager-api.git
-   cd todo-manager-api
+   git pull // this would be from remote https://github.com/SimbaMandi/todo-manager-api.git
+   create and switch to a feature branch in this case called - postgres-migration
    ```
 
 2. Install PostgreSQL and create a database named `todo_manager_db`.
@@ -44,6 +44,14 @@ These steps are for running the finished project on a computer that doesn't have
 7. Start the server: `npm run dev`
 
 The API runs at `http://localhost:3000`.
+
+### Removed
+
+- The `mongoose` package, uninstalled with `npm uninstall mongoose`.
+- `config/db.js`, which connected to MongoDB Atlas with `mongoose.connect()` and a hardcoded connection string.
+- `models/Task.js`, the Mongoose schema for tasks.
+- `controllers/taskControllers.js`, which used Mongoose methods such as `Task.find()` and `Task.findById()`.
+- The old `server.js`, which held every route in one file. It was replaced by a small `index.js` and the files in `src/`.
 
 ## Environment variables
 
@@ -118,19 +126,12 @@ Use the VS Code REST Client extension.
 | `Drift detected: Your database schema is not in sync with your migration history` | The database already contains tables from another project | Use a new, empty database named `todo_manager_db`. In development only, `npx prisma migrate reset` clears it (this deletes all data) |
 | `@prisma/client did not initialize yet` or `Named export 'PrismaClient' not found` | The Prisma client has not been generated | Run `npx prisma generate`, then restart the server |
 | `401 No token provided` on `/tasks` routes | Task routes require authentication | Log in, then send the header `Authorization: Bearer <token>` |
-| `EADDRINUSE: address already in use :::3000` | Another program is using port 3000 | Stop that program, or set `PORT` in `.env` |
+| `EADDRINUSE: address already in use :::3000` | Another program is using port 3000 | Stop that program, or set `PORT` in `.env |
+`typos` making sure spelling matching througout the code and the righ brackets and punctuation marks are used
 
 ## Migration from MongoDB and Mongoose
 
 This project started as a Todo Manager API built with Express, Mongoose and MongoDB Atlas. For the final challenge it was migrated to PostgreSQL and Prisma.
-
-### Removed
-
-- The `mongoose` package, uninstalled with `npm uninstall mongoose`.
-- `config/db.js`, which connected to MongoDB Atlas with `mongoose.connect()` and a hardcoded connection string.
-- `models/Task.js`, the Mongoose schema for tasks.
-- `controllers/taskControllers.js`, which used Mongoose methods such as `Task.find()` and `Task.findById()`.
-- The old `server.js`, which held every route in one file. It was replaced by a small `index.js` and the files in `src/`.
 
 ### What replaced it
 
@@ -158,7 +159,7 @@ The earlier MongoDB version is still in the repository's commit history.
 
 ## Differences from the course material
 
-This project follows Alain's lectures and the week 12 slides, with a few additions to meet the final challenge:
+This project follows Alain's lectures and the week 11 and 12 slides, with a few additions to meet the final challenge:
 
 - A `services/` layer holds the database queries, so controllers only handle requests and responses.
 - Tasks use `completed` and `priority` fields, as the challenge specifies, instead of the `status` enum from the lessons.
@@ -167,9 +168,20 @@ This project follows Alain's lectures and the week 12 slides, with a few additio
 - Status codes are more specific: 409 for an existing email and 401 for wrong credentials.
 - A global error handler returns JSON for unknown routes and unexpected errors.
 
+## Excluded 
+
+- `Seed` the database. This would have included ../prisma/seed.js and additions to the package.json
+
+"scripts": {
+  "dev": "nodemon index.js",
+  "seed:tasks": "node prisma/seed.js"
+} 
+
+I would then `run npm run seed:tasks` this ensures that the we seed the tasks table.
+
 ## Acknowledgements
 
-Built with guidance from Alain's lectures and my facilitator, Elie.
+I was able to build with guidance from Alain's lectures and my facilitator, Elie.
 
 `SimbaMandi`
 
