@@ -3,8 +3,8 @@ POST http://localhost:3000/auth/register
 Content-Type: application/json
 
 {
-  "name": "Mike Doe",
-  "email": "mike@example.com",
+  "name": "Morgan Habizimana",
+  "email": "Morgan@example.com",
   "password": "Password123"
 }
 
@@ -33,7 +33,7 @@ POST http://localhost:3000/auth/login
 Content-Type: application/json
 
 {
-  "email": "mike@example.com",
+  "email": "john@example.com",
   "password": "Password123"
 }
 

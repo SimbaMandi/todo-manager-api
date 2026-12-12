@@ -1,4 +1,4 @@
-@token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwiZW1haWwiOiJtaWtlQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk3MDA5MDg2LCJleHAiOjE3OTcwMTI2ODZ9.zOmGSfDqnOmLdds-e-_HoApY_Jm3TnLLHcSjn8q9Ip0"
+@token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJqb2huQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk3MDc2NzYwLCJleHAiOjE3OTcwODAzNjB9.SlKHoN4QRjgDD8LExEef3qE3Du8JIO1P5JsradkS1yU"
 
 ### 1. No token (expect 401)
 GET http://localhost:3000/tasks
@@ -9,9 +9,9 @@ Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
-  "title": "Go to church",
-  "description": "Christmas service at 10am",
-  "priority": "LOW"
+  "title": "I want to go surfing",
+  "description": "Good weather predictions in J-Bay",
+  "priority": "HIGH"
 }
 
 ### 3. Get all my tasks (expect 200)
@@ -23,13 +23,15 @@ GET http://localhost:3000/tasks/3
 Authorization: Bearer {{token}}
 
 ### 5. Update a task (expect 200)
-PUT http://localhost:3000/tasks/2
+PUT http://localhost:3000/tasks/1
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
-{ 
+{
+  "description": "Good weather predictions in J-Bay with friends",
   "priority": "LOW"
 }
+
 
 ### 6. Task that does not exist (expect 404)
 GET http://localhost:3000/tasks/999
