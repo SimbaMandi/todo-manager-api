@@ -1,0 +1,77 @@
+### 1. Register (expect 201)
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "name": "Mike Doe",
+  "email": "mike@example.com",
+  "password": "Password123"
+}
+
+### 2. Register a second user (expect 201)
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "email": "jane@example.com",
+  "password": "Password123"
+}
+
+### 2. Register the same email again (expect 400)
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "name": "Marie Doe",
+  "email": "jane@example.com",
+  "password": "Password123"
+}
+
+### 3. Login (expect 200 and a token)
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "mike@example.com",
+  "password": "Password123"
+}
+
+### 4. Login with a wrong password (expect 400)
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "Elie@example.com",
+  "password": "wrongpassword"
+}
+
+### 5. Logout (expect 200)
+POST http://localhost:3000/auth/logout
+
+### 6. Register without a password (expect 400)
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "name": "No Password",
+  "email": "nopass@example.com"
+}
+
+### 7. Register with a bad email (expect 400)
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "name": "Bad Email",
+  "email": "not-an-email",
+  "password": "Password123"
+}
+
+### 8. Login without a password (expect 400)
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "Elie@example.com"
+}

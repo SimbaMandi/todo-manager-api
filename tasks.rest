@@ -1,0 +1,83 @@
+@token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwiZW1haWwiOiJtaWtlQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk3MDA5MDg2LCJleHAiOjE3OTcwMTI2ODZ9.zOmGSfDqnOmLdds-e-_HoApY_Jm3TnLLHcSjn8q9Ip0"
+
+### 1. No token (expect 401)
+GET http://localhost:3000/tasks
+
+### 2. Create a task (expect 201)
+POST http://localhost:3000/tasks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Go to church",
+  "description": "Christmas service at 10am",
+  "priority": "LOW"
+}
+
+### 3. Get all my tasks (expect 200)
+GET http://localhost:3000/tasks
+Authorization: Bearer {{token}}
+
+### 4. Get one task (expect 200)
+GET http://localhost:3000/tasks/3
+Authorization: Bearer {{token}}
+
+### 5. Update a task (expect 200)
+PUT http://localhost:3000/tasks/2
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ 
+  "priority": "LOW"
+}
+
+### 6. Task that does not exist (expect 404)
+GET http://localhost:3000/tasks/999
+Authorization: Bearer {{token}}
+
+### 7. Delete a task (expect 204)
+DELETE http://localhost:3000/tasks/3
+Authorization: Bearer {{token}}
+
+### 8. Delete the same task again (expect 404)
+DELETE http://localhost:3000/tasks/3
+Authorization: Bearer {{token}}
+
+### 9. Create without a title (expect 400)
+POST http://localhost:3000/tasks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "description": "No title here"
+}
+
+### 10. Invalid priority (expect 400)
+POST http://localhost:3000/tasks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Bad priority",
+  "priority": "URGENT"
+}
+
+### 11. Wrong type for completed (expect 400)
+POST http://localhost:3000/tasks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Bad type",
+  "completed": "yes"
+}
+
+### 12. Sneaky createdBy is ignored (expect 201)
+POST http://localhost:3000/tasks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Owner check",
+  "createdBy": 99
+}
