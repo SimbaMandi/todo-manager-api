@@ -1,0 +1,12 @@
+### 1. Allowed origin (expect the CORS headers below)
+GET http://localhost:3000/
+Origin: http://localhost:5173
+
+### 2. Unknown route (expect 404 with a JSON body)
+GET http://localhost:3000/nothing-here
+
+### 3. Broken JSON (expect 400 with a JSON body)
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{ "email": }
